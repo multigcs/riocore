@@ -2,7 +2,7 @@ import json
 import os
 import shutil
 
-from pathlib import Path
+from glob import glob
 
 import riocore
 
@@ -25,8 +25,8 @@ class documentation:
         self.json_md()
         self.linuxcnc_md()
         self.readme_md()
-        self.index_html()
         self.toolchain_doc()
+        self.index_html()
 
     def halgraph(self):
         try:
@@ -362,22 +362,48 @@ class documentation:
         open(os.path.join(self.doc_path, "LINUXCNC.md"), "w").write("\n".join(output))
 
     def toolchain_doc(self):
-        output = ["# Gateware-Report"]
+        output = ["# Gateware"]
         output.append("")
         basepath = os.path.join(self.project.config["output_path"], "Gateware")
         basepath_len = len(basepath)
-        for filename in list(Path(basepath).rglob("*.html")):
-            basename = str(filename)[(basepath_len + 1) :]
-            relname = f"../Gateware/{basename}"
-            output.append(f'<a href="{relname}">{basename}</a>')
-            output.append("")
-        for filename in list(Path(basepath).rglob("*.log")):
-            basename = str(filename)[(basepath_len + 1) :]
-            relname = f"../Gateware/{basename}"
-            output.append(f'<a href="{relname}">{basename}</a>')
-            output.append("")
+
+        try:
+            for boardpath in glob(os.path.join(basepath, "*")):
+                boardname = os.path.basename(boardpath)
+                output.append(f"## {boardname}")
+
+                verilog2doc = os.path.join(riocore_path, "files", "verilog2doc.py")
+                if os.path.exists(verilog2doc):
+                    verilog_files = glob(os.path.join(boardpath, "*.v"))
+                    os.system(f"python3 {verilog2doc} --top rio {' '.join(verilog_files)}")
+
+                if os.path.exists(os.path.join(boardpath, "Documentation", "index.html")):
+                    basename = os.path.basename(boardpath)
+                    output.append("### Verilog-Documentation")
+                    output.append(f'<a target="_blank" href="../Gateware/{basename}/Documentation/index.html">Verilog</a>')
+                    output.append("")
+                if os.path.exists(os.path.join(boardpath, "yosys.log")):
+                    basename = os.path.basename(boardpath)
+                    output.append("### Yosys-Log")
+                    output.append(f'<a target="_blank" href="../Gateware/{basename}/yosys.log">yosys.log</a>')
+                    output.append("")
+                if os.path.exists(os.path.join(boardpath, "yosys.log")):
+                    basename = os.path.basename(boardpath)
+                    output.append("### NextPNR-Log")
+                    output.append(f'<a target="_blank" href="../Gateware/{basename}/yosys.log">yosys.log</a>')
+                    output.append("")
+                if os.path.exists(os.path.join(boardpath, "impl", "pnr")):
+                    output.append("### Gowin-Report")
+                    for filename in glob(os.path.join(boardpath, "impl", "pnr", "*.html")):
+                        basename = str(filename)[(basepath_len + 1) :]
+                        relname = f"../Gateware/{basename}"
+                        output.append(f'<a target="_blank" href="{relname}">{basename}</a>')
+                        output.append("")
+        except Exception as error:
+            print(f"WARNING: failed to generate toolchain docs: {error}")
+
         output.append("")
-        open(os.path.join(self.doc_path, "GATEWARE_REPORT.md"), "w").write("\n".join(output))
+        open(os.path.join(self.doc_path, "GATEWARE.md"), "w").write("\n".join(output))
 
     def index_html(self):
         output = [""]
@@ -427,7 +453,7 @@ body {font-family: Arial;}
         output.append("</header>")
         output.append("<body>")
 
-        sections = ("CONFIG", "AXIS", "PINS", "SIGNALS", "INTERFACE", "LINUXCNC", "JSON", "GATEWARE_REPORT")
+        sections = ("CONFIG", "AXIS", "PINS", "SIGNALS", "INTERFACE", "LINUXCNC", "JSON", "GATEWARE")
         output.append('<div class="tab">')
         for section in sections:
             md_path = os.path.join(self.doc_path, f"{section}.md")
