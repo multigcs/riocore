@@ -115,3 +115,6 @@ position feedback
 
 ## Verilogs:
  * [stepdir.v](stepdir.v)
+
+
+<img align="right" width="320" src="image.png">

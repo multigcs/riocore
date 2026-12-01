@@ -79,3 +79,6 @@ hardware type
 
 ## Verilogs:
  * [interval.v](interval.v)
+
+
+<img align="right" width="320" src="image.png">

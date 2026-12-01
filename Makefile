@@ -21,6 +21,7 @@ vformat: riocore/plugins/*/*.v
 check:
 	ruff check bin/rio* riocore/*.py riocore/configs riocore/files riocore/generator riocore/gui riocore/plugins \
 	 --exclude riocore/plugins/fpga/generator/toolchains/greenpak/shrike_gen/ \
+	 --exclude riocore/files/vcd2img.py \
 	 --exclude riocore/plugins/*/files/
 
 check_fix:

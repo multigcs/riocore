@@ -100,3 +100,6 @@ calculates revolutions per minute
 
 ## Verilogs:
  * [hallsensor.v](hallsensor.v)
+
+
+<img align="right" width="320" src="image.png">

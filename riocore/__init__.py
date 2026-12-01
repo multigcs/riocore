@@ -170,6 +170,7 @@ class Plugins:
         plugin = self.plugin_instances[-1]
         plugin_path = os.path.join(riocore_path, "plugins", plugin_name)
         image_path = os.path.join(plugin_path, "image.png")
+        tb_image_path = os.path.join(plugin_path, "testb.png")
 
         output.append(f"# {plugin.NAME}")
 
@@ -233,6 +234,12 @@ class Plugins:
             for vfile in plugin.VERILOGS:
                 output.append(f" * [{vfile}]({vfile})")
             output.append("")
+
+        if os.path.isfile(tb_image_path):
+            output.append("")
+            output.append('<img align="right" width="320" src="image.png">')
+            output.append("")
+
         return "\n".join(output)
 
     def load_plugin(self, plugin_id, plugin_config, system_setup=None):

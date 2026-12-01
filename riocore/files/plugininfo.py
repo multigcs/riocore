@@ -226,6 +226,10 @@ elif args.generate:
                 if plugin_instance.EXPERIMENTAL:
                     comments += "Experimental "
 
+
+                if os.path.isfile(image_path):
+                    image = f'<img src="{plugin_instance.NAME}/testb.png" height="48">'
+
                 text.append(f"| {title} | [{plugin_instance.NAME}]({plugin_instance.NAME}/README.md) | {plugin_instance.INFO} | {image} | {comments} |")
                 title = ""
     text.append("")

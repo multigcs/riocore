@@ -89,3 +89,6 @@ PDM Resolution
 
 ## Verilogs:
  * [pdmout.v](pdmout.v)
+
+
+<img align="right" width="320" src="image.png">

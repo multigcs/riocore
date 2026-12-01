@@ -219,3 +219,6 @@ encoder resolution
 
 ## Verilogs:
  * [bldc.v](bldc.v)
+
+
+<img align="right" width="320" src="image.png">
