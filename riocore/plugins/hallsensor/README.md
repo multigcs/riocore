@@ -102,4 +102,4 @@ calculates revolutions per minute
  * [hallsensor.v](hallsensor.v)
 
 
-<img align="right" width="320" src="image.png">
+<img width="100%" src="testb.png">
