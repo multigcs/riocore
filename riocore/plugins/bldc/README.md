@@ -220,6 +220,6 @@ encoder resolution
 ## Verilogs:
  * [bldc.v](bldc.v)
 
-## Testbench:
+## Testbench-Output:
 
 <img width="100%" src="testb.png">

@@ -116,6 +116,6 @@ position feedback
 ## Verilogs:
  * [stepdir.v](stepdir.v)
 
-## Testbench:
+## Testbench-Output:
 
 <img width="100%" src="testb.png">

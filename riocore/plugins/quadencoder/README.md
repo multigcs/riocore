@@ -87,6 +87,6 @@ calculates revolutions per minute
 ## Verilogs:
  * [quadencoder.v](quadencoder.v)
 
-## Testbench:
+## Testbench-Output:
 
 <img width="100%" src="testb.png">

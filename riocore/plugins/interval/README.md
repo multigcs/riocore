@@ -80,6 +80,6 @@ hardware type
 ## Verilogs:
  * [interval.v](interval.v)
 
-## Testbench:
+## Testbench-Output:
 
 <img width="100%" src="testb.png">

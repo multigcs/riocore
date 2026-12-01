@@ -236,7 +236,7 @@ class Plugins:
             output.append("")
 
         if os.path.isfile(tb_image_path):
-            output.append("## Testbench:")
+            output.append("## Testbench-Output:")
             output.append("")
             output.append('<img width="100%" src="testb.png">')
             output.append("")
