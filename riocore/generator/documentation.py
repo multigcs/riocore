@@ -2,6 +2,8 @@ import json
 import os
 import shutil
 
+from pathlib import Path
+
 import riocore
 
 from riocore.gui import halgraph
@@ -24,6 +26,7 @@ class documentation:
         self.linuxcnc_md()
         self.readme_md()
         self.index_html()
+        self.toolchain_doc()
 
     def halgraph(self):
         try:
@@ -358,6 +361,24 @@ class documentation:
         output.append("![halgraph](./halgraph.svg)")
         open(os.path.join(self.doc_path, "LINUXCNC.md"), "w").write("\n".join(output))
 
+    def toolchain_doc(self):
+        output = ["# Gateware-Report"]
+        output.append("")
+        basepath = os.path.join(self.project.config["output_path"], "Gateware")
+        basepath_len = len(basepath)
+        for filename in list(Path(basepath).rglob("*.html")):
+            basename = str(filename)[(basepath_len + 1) :]
+            relname = f"../Gateware/{basename}"
+            output.append(f'<a href="{relname}">{basename}</a>')
+            output.append("")
+        for filename in list(Path(basepath).rglob("*.log")):
+            basename = str(filename)[(basepath_len + 1) :]
+            relname = f"../Gateware/{basename}"
+            output.append(f'<a href="{relname}">{basename}</a>')
+            output.append("")
+        output.append("")
+        open(os.path.join(self.doc_path, "GATEWARE_REPORT.md"), "w").write("\n".join(output))
+
     def index_html(self):
         output = [""]
         output.append("<html>")
@@ -406,7 +427,7 @@ body {font-family: Arial;}
         output.append("</header>")
         output.append("<body>")
 
-        sections = ("CONFIG", "AXIS", "PINS", "SIGNALS", "INTERFACE", "LINUXCNC", "JSON")
+        sections = ("CONFIG", "AXIS", "PINS", "SIGNALS", "INTERFACE", "LINUXCNC", "JSON", "GATEWARE_REPORT")
         output.append('<div class="tab">')
         for section in sections:
             md_path = os.path.join(self.doc_path, f"{section}.md")
